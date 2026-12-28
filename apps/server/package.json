@@ -1,0 +1,9 @@
+{
+  "name": "server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "dev": "node src/index.ts"
+  }
+}

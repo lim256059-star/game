@@ -1,0 +1,14 @@
+{
+  "name": "big-fish-eats-small-fish",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "node --test \"apps/server/test/**/*.test.ts\"",
+    "test:server": "node --test \"apps/server/test/**/*.test.ts\"",
+    "lint": "node --check apps/server/src/index.ts && node --check apps/server/src/game.ts && node --check apps/server/src/rooms.ts && node --check apps/server/src/ws.ts && node --check apps/server/src/redis-router.ts",
+    "dev:server": "node apps/server/src/index.ts"
+  }
+}
