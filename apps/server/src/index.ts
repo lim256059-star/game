@@ -266,7 +266,7 @@ export function createGameServer(options: ServerOptions = {}) {
       const state = manager.getRoomState(code);
       if (!state) continue;
       if (state.phase === "playing") {
-        tickGame(state, 50);
+        tickGame(state, 33);
         if (state.phase === "ended") {
           broadcastGameEnded(code, state);
           manager.destroyRoomByCode(code);
@@ -284,7 +284,7 @@ export function createGameServer(options: ServerOptions = {}) {
       }
     }
     manager.sweep(now);
-  }, 50);
+  }, 33);
 
   function listen(port = 0): Promise<{ port: number; close: () => Promise<void> }> {
     return new Promise((resolve) => {
