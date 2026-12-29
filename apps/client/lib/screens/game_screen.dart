@@ -22,6 +22,7 @@ class _GameScreenState extends State<GameScreen> {
   Timer? _inputTimer;
   double _dx = 0;
   double _dy = 0;
+  int _sendCount = 0;
   String? _error;
 
   @override
@@ -41,6 +42,7 @@ class _GameScreenState extends State<GameScreen> {
     });
     _inputTimer = Timer.periodic(const Duration(milliseconds: 33), (_) {
       widget.client.sendInput(_dx, _dy);
+      if (mounted) setState(() => _sendCount++);
     });
   }
 
@@ -67,7 +69,7 @@ class _GameScreenState extends State<GameScreen> {
             top: 12,
             left: 12,
             child: Text(
-              'Phase: ${s?.phase ?? ''}  Remaining: ${s?.remainingMs ?? 0}ms',
+              'Phase: ${s?.phase ?? ''}  Remaining: ${s?.remainingMs ?? 0}ms  input: ${_dx.toStringAsFixed(2)},${_dy.toStringAsFixed(2)} sent: $_sendCount',
               style: const TextStyle(color: Colors.white),
             ),
           ),
