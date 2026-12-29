@@ -1,4 +1,4 @@
-import http from "node:http";
+﻿import http from "node:http";
 import { RoomManager, MemoryRoomRouter, RoomError } from "./rooms.ts";
 import { tickGame, getSnapshot } from "./game.ts";
 import { acceptUpgrade, WsConnection } from "./ws.ts";
@@ -288,7 +288,7 @@ export function createGameServer(options: ServerOptions = {}) {
 
   function listen(port = 0): Promise<{ port: number; close: () => Promise<void> }> {
     return new Promise((resolve) => {
-      server.listen(port, "127.0.0.1", () => {
+      server.listen(port, "0.0.0.0", () => {
         const addr = server.address() as any;
         resolve({
           port: addr.port,
@@ -308,6 +308,6 @@ export function createGameServer(options: ServerOptions = {}) {
 if (import.meta.url === (process.argv[1] ? new URL(`file://${process.argv[1].replace(/\\/g, "/")}`).href : "")) {
   const port = Number(process.env.PORT ?? 8080);
   createGameServer().listen(port).then(({ port: p }) => {
-    console.log(`server listening on ws://127.0.0.1:${p}`);
+    console.log(`server listening on ws://0.0.0.0:${p}`);
   });
 }
