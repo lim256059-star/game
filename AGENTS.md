@@ -8,7 +8,7 @@
 - 目标：提供轻量的双人在线对战体验，两名玩家控制鱼，通过吃小鱼增长体积并吞食对手。
 - 架构边界：APP 客户端负责输入采集与画面表现；服务端负责权威状态和玩法判定。
 - 技术栈：Flutter + Flame（客户端）；Node.js + TypeScript + ws（服务端）；Redis（多实例房间路由）；Android SDK 36.0.0 + NDK 28.2.13676358；单仓 monorepo。
-- 仓库状态：服务端与 WebSocket 协议已实现并通过 74 项测试；Flutter 客户端脚手架已创建（`apps/client/`），已添加 Flame 与 web_socket_channel 依赖；Android SDK 已安装并验证 debug APK 构建成功；iOS 通过推送 Git 仓库后由云端 macOS/CI 构建。
+- 仓库状态：服务端与 WebSocket 协议已实现并通过 74 项测试；Flutter 客户端脚手架已创建（`apps/client/`），已添加 Flame 与 web_socket_channel 依赖；Android SDK 已安装并验证 debug APK 构建成功；代码已同步至 GitHub（origin）与 Gitee（gitee），默认分支 master；iOS 构建由 GitHub Actions `macos-latest` 执行（`.github/workflows/ios-build.yml`）。
 
 ## 常用命令
 
@@ -67,4 +67,5 @@
 - 涉及安全、隐私、数据存储策略调整时。
 - 涉及 APP 发布、签名、证书或应用市场配置时。
 - 任何可能影响“服务端权威”边界的变更。
+
 
