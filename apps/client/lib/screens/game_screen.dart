@@ -152,10 +152,14 @@ class _JoystickState extends State<_Joystick> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onPanStart: (details) => _update(details.localPosition),
-      onPanUpdate: (details) => _update(details.localPosition),
-      onPanEnd: (_) {
+    return Listener(
+      onPointerDown: (details) => _update(details.localPosition),
+      onPointerMove: (details) => _update(details.localPosition),
+      onPointerUp: (_) {
+        setState(() => _knob = Offset.zero);
+        widget.onChanged(0, 0);
+      },
+      onPointerCancel: (_) {
         setState(() => _knob = Offset.zero);
         widget.onChanged(0, 0);
       },
