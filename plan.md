@@ -440,7 +440,7 @@
 | Phase 1：服务端纯游戏逻辑 | 完成 | `node --test apps/server/test/game.test.ts`：30/30 通过（确定性 tick、边界、小鱼/道具、吃鱼、互吃、加速、胜负） |
 | Phase 2：房间与协议 | 完成 | `node --test apps/server/test/rooms.test.ts apps/server/test/ws.test.ts`：27 + 13 全部通过（创建/加入/满员/开始/错误码/非法消息/快照 20Hz） |
 | Phase 3：断线、重连与多实例 | 完成 | `rooms.test.ts` 断线暂停/15 秒重连/双方断线；`ws.test.ts` 重连全量快照；`redis.test.ts` 使用本地 Redis 验证路由创建/删除/不可用 |
-| Phase 4：Flutter 客户端 | Android 环境就绪 + iOS workflow 已提交 | Flutter 3.50.4/Dart 3.14.4、Android SDK 36.0.0 + NDK 28.2.13676358、JDK 17 Temurin 已配置；`flutter analyze` 无问题；`flutter test` 通过；`flutter build apk --debug` 成功生成 app-debug.apk；iOS 构建 workflow 已提交（`.github/workflows/ios-build.yml`，macos-latest，Flutter 3.50.4，无签名构建）；业务页面待开发 |
+| Phase 4：Flutter 客户端 | MVP 客户端已实现 | 已实现 WebSocket 客户端、首页创建/加入房间、等待室、Flame 游戏渲染、虚拟摇杆 20Hz 输入、加速按钮、HUD；`flutter analyze` 无问题；`flutter test` 3 项通过；`flutter build apk --debug` 成功；iOS workflow 已提交并可 dispatch；E2E/后台生命周期待完善 |
 | Phase 5：E2E 与网络弹性 | 部分完成 | `node --test apps/server/test/network.test.ts`：100ms 延迟 + 5% 丢包下双客户端同 tick 快照一致；Flutter E2E 待客户端 |
 | Phase 6：资源释放与 Soak | 完成 | `rooms.test.ts` 的 1000 次创建/销毁无泄漏测试通过；活跃房间数归零、Redis 路由清理 |
 | 自审 | 完成 | 见下方“逐条验收结果” |
@@ -482,4 +482,5 @@ node --test "apps/server/test/**/*.test.ts"
 - Flutter：3.50.4（stable），Dart 3.14.4；ANDROID_HOME/ANDROID_SDK_ROOT/PATH 已写入用户环境变量。
 - 验证命令：lutter doctor Android toolchain √；lutter build apk --debug 成功，产物 pps/client/build/app/outputs/flutter-apk/app-debug.apk。
 - iOS：不安装本地 macOS/Xcode，采用“推送 Git 仓库 -> 云端 macOS/CI 构建”方案；当前仓库尚未设置远端，待用户提供仓库地址与 CI 方式。
+
 
