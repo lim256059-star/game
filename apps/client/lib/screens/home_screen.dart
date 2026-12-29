@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../network/game_client.dart';
 import 'lobby_screen.dart';
@@ -68,9 +68,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
                   widget.client.serverUrl = _urlController.text;
-                  widget.client.connect();
+                  await widget.client.connect();
                   widget.client.createRoom();
                 },
                 child: const Text('Create Room'),
@@ -82,9 +82,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 textCapitalization: TextCapitalization.characters,
               ),
               ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
                   widget.client.serverUrl = _urlController.text;
-                  widget.client.connect();
+                  await widget.client.connect();
                   widget.client.joinRoom(_codeController.text);
                 },
                 child: const Text('Join Room'),

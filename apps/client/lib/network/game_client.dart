@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -31,6 +31,7 @@ class GameClient {
 
   Future<void> connect() async {
     try {
+      await _channel?.sink.close();
       _channel = WebSocketChannel.connect(Uri.parse(serverUrl));
       _channel!.stream.listen(
         (event) {
@@ -46,6 +47,8 @@ class GameClient {
         },
         cancelOnError: false,
       );
+      await _channel!.ready;
+      _connection.add(true);
     } catch (e) {
       _errors.add(e.toString());
       _connection.add(false);
