@@ -1,4 +1,4 @@
-# 双人在线“大鱼吃小鱼” APP v1 实施计划
+﻿# 双人在线“大鱼吃小鱼” APP v1 实施计划
 
 > 状态：服务端实现阶段已完成（2026-12-28）；Flutter 客户端脚手架已创建，业务页面待开发。
 
@@ -484,3 +484,11 @@ node --test "apps/server/test/**/*.test.ts"
 - iOS：不安装本地 macOS/Xcode，采用“推送 Git 仓库 -> 云端 macOS/CI 构建”方案；当前仓库尚未设置远端，待用户提供仓库地址与 CI 方式。
 
 
+
+### Flutter E2E 与网络弹性验证（2026-12-29）
+
+- 集成测试文件：`apps/client/integration_test/e2e_test.dart`（双客户端一致性 + 服务端权威篡改校验）。
+- 本地 Windows 环境缺少 Windows SDK，无法运行 Windows 桌面集成测试；已改为通过 GitHub Actions `ubuntu-latest` + `xvfb` / `macos-latest` 运行。
+- 100ms 延迟 + 丢包场景由服务端 `apps/server/test/network.test.ts` 覆盖，结果：74/74 pass。
+- Flutter 单元测试：`flutter test` → 3/3 pass。
+- CI 工作流：`.github/workflows/flutter-e2e.yml`（启动服务端 + 运行集成测试 + 服务端测试）。
