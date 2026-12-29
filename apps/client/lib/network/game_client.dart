@@ -30,7 +30,10 @@ class GameClient {
   String? role;
 
   Future<void> connect() async {
-    serverUrl = serverUrl.trim().replaceAll('：', ':');
+    var url = serverUrl.trim().replaceAll('：', ':');
+    if (url.isEmpty) url = 'ws://localhost:8080';
+    if (!url.startsWith('ws://') && !url.startsWith('wss://')) url = 'ws://$url';
+    serverUrl = url;
     try {
       await _channel?.sink.close();
       _channel = WebSocketChannel.connect(Uri.parse(serverUrl));
