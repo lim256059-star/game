@@ -56,7 +56,9 @@ class _GameScreenState extends State<GameScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          GameWidget(game: _game),
+          IgnorePointer(
+            child: GameWidget(game: _game, behavior: HitTestBehavior.translucent),
+          ),
           if (_state == null)
             const Center(
               child: Text('Loading game state...', style: TextStyle(color: Colors.white)),
