@@ -30,6 +30,7 @@ class GameClient {
   String? role;
 
   Future<void> connect() async {
+    serverUrl = serverUrl.trim().replaceAll('：', ':');
     try {
       await _channel?.sink.close();
       _channel = WebSocketChannel.connect(Uri.parse(serverUrl));
