@@ -16,6 +16,7 @@ class GameClient {
   final _states = StreamController<RoomState>.broadcast();
   final _errors = StreamController<String>.broadcast();
   final _connection = StreamController<bool>.broadcast();
+  Timer? _heartbeat;
 
   Stream<Map<String, dynamic>> get messages => _messages.stream;
   Stream<RoomState> get states => _states.stream;
@@ -30,6 +31,8 @@ class GameClient {
   String? role;
 
   Future<void> connect() async {
+    _heartbeat?.cancel();
+    _heartbeat = null;
     var url = serverUrl.trim().replaceAll('：', ':');
     if (url.isEmpty) url = 'ws://localhost:8080';
     if (!url.startsWith('ws://') && !url.startsWith('wss://')) url = 'ws://$url';
@@ -53,7 +56,12 @@ class GameClient {
       );
       await _channel!.ready;
       _connection.add(true);
+      _heartbeat = Timer.periodic(const Duration(seconds: 3), (_) {
+        if (_channel != null) send({'type': 'ping'});
+      });
     } catch (e) {
+      _heartbeat?.cancel();
+      _heartbeat = null;
       _errors.add(e.toString());
       _connection.add(false);
     }
@@ -116,6 +124,8 @@ class GameClient {
   void ping() => send({'type': 'ping'});
 
   void dispose() {
+    _heartbeat?.cancel();
+    _heartbeat = null;
     _channel?.sink.close();
     _channel = null;
     _messages.close();

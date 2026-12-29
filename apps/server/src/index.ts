@@ -258,7 +258,7 @@ export function createGameServer(options: ServerOptions = {}) {
     // Heartbeat timeout
     for (const conn of connections) {
       const last = lastActivity.get(conn) ?? now;
-      if (now - last > 10000) {
+      if (now - last > 20000) {
         conn.close(1000, "heartbeat_timeout");
       }
     }
