@@ -39,7 +39,7 @@ class _GameScreenState extends State<GameScreen> {
       if (!mounted) return;
       setState(() => _error = e);
     });
-    _inputTimer = Timer.periodic(const Duration(milliseconds: 50), (_) {
+    _inputTimer = Timer.periodic(const Duration(milliseconds: 33), (_) {
       widget.client.sendInput(_dx, _dy);
     });
   }
