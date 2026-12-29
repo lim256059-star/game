@@ -28,6 +28,8 @@ class _GameScreenState extends State<GameScreen> {
   void initState() {
     super.initState();
     _game = BigFishGame();
+    _state = widget.client.lastState;
+    if (_state != null) _game.updateState(_state!);
     widget.client.states.listen((s) {
       if (!mounted) return;
       setState(() => _state = s);
@@ -55,6 +57,10 @@ class _GameScreenState extends State<GameScreen> {
       body: Stack(
         children: [
           GameWidget(game: _game),
+          if (_state == null)
+            const Center(
+              child: Text('Loading game state...', style: TextStyle(color: Colors.white)),
+            ),
           Positioned(
             top: 12,
             left: 12,

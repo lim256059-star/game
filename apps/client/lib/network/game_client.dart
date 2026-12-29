@@ -17,6 +17,8 @@ class GameClient {
   final _errors = StreamController<String>.broadcast();
   final _connection = StreamController<bool>.broadcast();
   Timer? _heartbeat;
+  RoomState? _lastState;
+  RoomState? get lastState => _lastState;
 
   Stream<Map<String, dynamic>> get messages => _messages.stream;
   Stream<RoomState> get states => _states.stream;
@@ -75,7 +77,7 @@ class GameClient {
       final type = msg['type']?.toString();
       if (type == 'room_state') {
         final state = RoomState.tryParse(msg);
-        if (state != null) _states.add(state);
+        if (state != null) { _lastState = state; _states.add(state); }
       } else if (type == 'error') {
         _errors.add(msg['code']?.toString() ?? 'ERROR');
       } else {
